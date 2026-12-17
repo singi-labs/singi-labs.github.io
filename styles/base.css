@@ -306,6 +306,7 @@ body.site > main.container {
 }
 
 .footer-social a {
+    position: relative;
     color: var(--muted);
     display: inline-flex;
     transition: color 0.2s;
@@ -313,6 +314,34 @@ body.site > main.container {
 
 .footer-social a:hover {
     color: var(--text);
+}
+
+/* Hover/focus label, read from aria-label so screen readers and
+   sighted users get the same text. */
+.footer-social a::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--hair-strong);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--text);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 10;
+}
+
+.footer-social a:hover::after,
+.footer-social a:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .footer-social svg {
