@@ -170,7 +170,7 @@
         .product-row--barazo .product-index  { color: var(--accent-barazo); }
         .product-row--sifa .product-index    { color: var(--accent-sifa); }
         .product-row--kootana .product-index { color: var(--accent-kootana); }
-        .product-row--uses .product-index    { color: var(--accent-uses); }
+        .product-row--uses .product-index    { color: var(--accent-uses, #D0A215); }
 
         .product-mark {
             width: 52px;
@@ -201,7 +201,7 @@
         .product-row--barazo .product-go  { color: var(--accent-barazo); }
         .product-row--sifa .product-go    { color: var(--accent-sifa); }
         .product-row--kootana .product-go { color: var(--accent-kootana); }
-        .product-row--uses .product-go    { color: var(--accent-uses); }
+        .product-row--uses .product-go    { color: var(--accent-uses, #D0A215); }
 
         .product-go .arrow { font-size: 19px; }
 
@@ -588,130 +588,108 @@
                                    mark is visible. The other brand variants and the
                                    alternate icon shapes are hidden by default and only
                                    revealed by the animation cycle. */
-                                .at-barazo, .at-sifa, .at-kootana { opacity: 0; }
-                                .tr-2, .tr-3, .tr-4, .bl-2, .bl-3, .bl-4, .br-2, .br-3, .br-4 { opacity: 0; }
+                                .at-barazo, .at-sifa, .at-kootana, .at-uses { opacity: 0; }
+                                .tr-2, .tr-3, .tr-4, .tr-5, .bl-2, .bl-3, .bl-4, .bl-5, .br-2, .br-3, .br-4, .br-5 { opacity: 0; }
 
                                 @media (prefers-reduced-motion: no-preference) {
-                                    /* Four brand "@" glyphs reveal in turn, each an
-                                       equal ~25% slice of the 12s loop with a ~3%
-                                       crossfade into the next: Singi → Barazo → Sifa
-                                       → Kootana. All four share the same duration so
-                                       the cycle stays evenly spaced. */
+                                    /* Five brand "@" glyphs reveal in turn, each an equal
+                                       20% slice of the 15s loop with a 3% crossfade into
+                                       the next: Singi → Barazo → Sifa → Kootana → uses.at.
+                                       All five share the same duration so the cycle stays
+                                       evenly spaced. */
                                     @keyframes at-1 {
-                                        0%   { opacity: 1; } 22%  { opacity: 1; }
-                                        25%  { opacity: 0; } 97%  { opacity: 0; }
-                                        100% { opacity: 1; }
+                                        0% { opacity: 1; } 17% { opacity: 1; } 20% { opacity: 0; } 97% { opacity: 0; } 100% { opacity: 1; }
                                     }
                                     @keyframes at-2 {
-                                        0%   { opacity: 0; } 22%  { opacity: 0; }
-                                        25%  { opacity: 1; } 47%  { opacity: 1; }
-                                        50%  { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 17% { opacity: 0; } 20% { opacity: 1; } 37% { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     @keyframes at-3 {
-                                        0%   { opacity: 0; } 47%  { opacity: 0; }
-                                        50%  { opacity: 1; } 72%  { opacity: 1; }
-                                        75%  { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 37% { opacity: 0; } 40% { opacity: 1; } 57% { opacity: 1; } 60% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     @keyframes at-4 {
-                                        0%   { opacity: 0; } 72%  { opacity: 0; }
-                                        75%  { opacity: 1; } 97%  { opacity: 1; }
-                                        100% { opacity: 0; }
+                                        0% { opacity: 0; } 57% { opacity: 0; } 60% { opacity: 1; } 77% { opacity: 1; } 80% { opacity: 0; } 100% { opacity: 0; }
                                     }
-                                    .at-singi   { animation: at-1 12s ease-in-out infinite; }
-                                    .at-barazo  { animation: at-2 12s ease-in-out infinite; }
-                                    .at-sifa    { animation: at-3 12s ease-in-out infinite; }
-                                    .at-kootana { animation: at-4 12s ease-in-out infinite; }
-                                    /* Corner shapes morph through all four products'
+                                    @keyframes at-5 {
+                                        0% { opacity: 0; } 77% { opacity: 0; } 80% { opacity: 1; } 97% { opacity: 1; } 100% { opacity: 0; }
+                                    }
+                                    .at-singi { animation: at-1 15s ease-in-out infinite; }
+                                    .at-barazo { animation: at-2 15s ease-in-out infinite; }
+                                    .at-sifa { animation: at-3 15s ease-in-out infinite; }
+                                    .at-kootana { animation: at-4 15s ease-in-out infinite; }
+                                    .at-uses { animation: at-5 15s ease-in-out infinite; }
+                                    /* Corner shapes morph through all five products'
                                        marks: rounded square (Singi) → circle (Barazo)
-                                       → diamond (Sifa) → open arc (Kootana). Each shape
-                                       swaps behind the flip's scaleX(0) instant, one per
-                                       quarter of the loop. */
+                                       → diamond (Sifa) → open arc (Kootana) → hexagon
+                                       (uses.at). Each shape swaps behind the flip's
+                                       scaleX(0) instant, one per fifth of the loop. */
                                     @keyframes flip {
-                                        0%    { transform: scaleX(1); }
-                                        22%   { transform: scaleX(1); }
-                                        24%   { transform: scaleX(0); }
-                                        26%   { transform: scaleX(1); }
-                                        47%   { transform: scaleX(1); }
-                                        49%   { transform: scaleX(0); }
-                                        51%   { transform: scaleX(1); }
-                                        72%   { transform: scaleX(1); }
-                                        74%   { transform: scaleX(0); }
-                                        76%   { transform: scaleX(1); }
-                                        97%   { transform: scaleX(1); }
-                                        99%   { transform: scaleX(0); }
-                                        100%  { transform: scaleX(1); }
+                                        0% { transform: scaleX(1); } 17% { transform: scaleX(1); } 19% { transform: scaleX(0); } 21% { transform: scaleX(1); } 37% { transform: scaleX(1); } 39% { transform: scaleX(0); } 41% { transform: scaleX(1); } 57% { transform: scaleX(1); } 59% { transform: scaleX(0); } 61% { transform: scaleX(1); } 77% { transform: scaleX(1); } 79% { transform: scaleX(0); } 81% { transform: scaleX(1); } 97% { transform: scaleX(1); } 99% { transform: scaleX(0); } 100% { transform: scaleX(1); }
                                     }
                                     @keyframes shape-1 {
-                                        0% { opacity: 1; } 23% { opacity: 1; } 24% { opacity: 0; }
-                                        98% { opacity: 0; } 99% { opacity: 1; } 100% { opacity: 1; }
+                                        0% { opacity: 1; } 18% { opacity: 1; } 19% { opacity: 0; } 98% { opacity: 0; } 99% { opacity: 1; } 100% { opacity: 1; }
                                     }
                                     @keyframes shape-2 {
-                                        0% { opacity: 0; } 23% { opacity: 0; } 24% { opacity: 1; }
-                                        48% { opacity: 1; } 49% { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 18% { opacity: 0; } 19% { opacity: 1; } 38% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     @keyframes shape-3 {
-                                        0% { opacity: 0; } 48% { opacity: 0; } 49% { opacity: 1; }
-                                        73% { opacity: 1; } 74% { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 38% { opacity: 0; } 39% { opacity: 1; } 58% { opacity: 1; } 59% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     @keyframes shape-4 {
-                                        0% { opacity: 0; } 73% { opacity: 0; } 74% { opacity: 1; }
-                                        98% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 58% { opacity: 0; } 59% { opacity: 1; } 78% { opacity: 1; } 79% { opacity: 0; } 100% { opacity: 0; }
+                                    }
+                                    @keyframes shape-5 {
+                                        0% { opacity: 0; } 78% { opacity: 0; } 79% { opacity: 1; } 98% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     .flip-tr {
-                                        animation: flip 7s ease-in-out infinite;
+                                        animation: flip 8.75s ease-in-out infinite;
                                         transform-origin: 176px 80px;
                                     }
-                                    .tr-1 { animation: shape-1 7s linear infinite; }
-                                    .tr-2 { animation: shape-2 7s linear infinite; }
-                                    .tr-3 { animation: shape-3 7s linear infinite; }
-                                    .tr-4 { animation: shape-4 7s linear infinite; }
+                                    .tr-1 { animation: shape-1 8.75s linear infinite; }
+                                    .tr-2 { animation: shape-2 8.75s linear infinite; }
+                                    .tr-3 { animation: shape-3 8.75s linear infinite; }
+                                    .tr-4 { animation: shape-4 8.75s linear infinite; }
+                                    .tr-5 { animation: shape-5 8.75s linear infinite; }
                                     .flip-bl {
-                                        animation: flip 11s ease-in-out infinite;
+                                        animation: flip 13.75s ease-in-out infinite;
                                         transform-origin: 80px 176px;
                                     }
-                                    .bl-1 { animation: shape-1 11s linear infinite; }
-                                    .bl-2 { animation: shape-2 11s linear infinite; }
-                                    .bl-3 { animation: shape-3 11s linear infinite; }
-                                    .bl-4 { animation: shape-4 11s linear infinite; }
-                                    /* Bottom-right purple mark spins between all four
+                                    .bl-1 { animation: shape-1 13.75s linear infinite; }
+                                    .bl-2 { animation: shape-2 13.75s linear infinite; }
+                                    .bl-3 { animation: shape-3 13.75s linear infinite; }
+                                    .bl-4 { animation: shape-4 13.75s linear infinite; }
+                                    .bl-5 { animation: shape-5 13.75s linear infinite; }
+                                    /* Bottom-right purple mark spins between all five
                                        products' icons: three dots (Singi) → plus (Barazo)
-                                       → chevron (Sifa) → ring + dot (Kootana). Each icon
-                                       swaps behind a quarter-turn, one per quarter loop. */
+                                       → chevron (Sifa) → ring + dot (Kootana) → power
+                                       (uses.at). Each icon swaps behind a full turn, one
+                                       per fifth of the loop. */
                                     @keyframes spin {
-                                        0%    { transform: rotate(0deg); }
-                                        22%   { transform: rotate(0deg); }
-                                        28%   { transform: rotate(360deg); }
-                                        47%   { transform: rotate(360deg); }
-                                        53%   { transform: rotate(720deg); }
-                                        72%   { transform: rotate(720deg); }
-                                        78%   { transform: rotate(1080deg); }
-                                        97%   { transform: rotate(1080deg); }
-                                        100%  { transform: rotate(1440deg); }
+                                        0% { transform: rotate(0deg); } 17% { transform: rotate(0deg); } 23% { transform: rotate(360deg); } 37% { transform: rotate(360deg); } 43% { transform: rotate(720deg); } 57% { transform: rotate(720deg); } 63% { transform: rotate(1080deg); } 77% { transform: rotate(1080deg); } 83% { transform: rotate(1440deg); } 97% { transform: rotate(1440deg); } 100% { transform: rotate(1800deg); }
                                     }
                                     @keyframes icon-1 {
-                                        0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; }
-                                        98% { opacity: 0; } 99% { opacity: 1; } 100% { opacity: 1; }
+                                        0% { opacity: 1; } 19% { opacity: 1; } 20% { opacity: 0; } 98% { opacity: 0; } 99% { opacity: 1; } 100% { opacity: 1; }
                                     }
                                     @keyframes icon-2 {
-                                        0% { opacity: 0; } 24% { opacity: 0; } 25% { opacity: 1; }
-                                        49% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 19% { opacity: 0; } 20% { opacity: 1; } 39% { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     @keyframes icon-3 {
-                                        0% { opacity: 0; } 49% { opacity: 0; } 50% { opacity: 1; }
-                                        74% { opacity: 1; } 75% { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 39% { opacity: 0; } 40% { opacity: 1; } 59% { opacity: 1; } 60% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     @keyframes icon-4 {
-                                        0% { opacity: 0; } 74% { opacity: 0; } 75% { opacity: 1; }
-                                        98% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; }
+                                        0% { opacity: 0; } 59% { opacity: 0; } 60% { opacity: 1; } 79% { opacity: 1; } 80% { opacity: 0; } 100% { opacity: 0; }
+                                    }
+                                    @keyframes icon-5 {
+                                        0% { opacity: 0; } 79% { opacity: 0; } 80% { opacity: 1; } 98% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; }
                                     }
                                     .spin-br {
-                                        animation: spin 8s ease-in-out infinite;
+                                        animation: spin 10s ease-in-out infinite;
                                         transform-origin: 176px 176px;
                                     }
-                                    .br-1 { animation: icon-1 8s linear infinite; }
-                                    .br-2 { animation: icon-2 8s linear infinite; }
-                                    .br-3 { animation: icon-3 8s linear infinite; }
-                                    .br-4 { animation: icon-4 8s linear infinite; }
+                                    .br-1 { animation: icon-1 10s linear infinite; }
+                                    .br-2 { animation: icon-2 10s linear infinite; }
+                                    .br-3 { animation: icon-3 10s linear infinite; }
+                                    .br-4 { animation: icon-4 10s linear infinite; }
+                                    .br-5 { animation: icon-5 10s linear infinite; }
                                 }
                             </style>
                         </defs>
@@ -747,17 +725,27 @@
                                 <path d="M174.866,194.259C182.45,189.218 192.7,191.282 197.741,198.866C202.782,206.45 200.718,216.7 193.134,221.741C175.432,233.507 150.846,240.5 128,240.5C66.284,240.5 15.5,189.716 15.5,128C15.5,66.284 66.284,15.5 128,15.5C189.716,15.5 240.5,66.284 240.5,128C240.5,160.538 225.46,184.5 196,184.5C166.54,184.5 151.5,160.538 151.5,128L151.5,88C151.5,78.893 158.893,71.5 168,71.5C177.107,71.5 184.5,78.893 184.5,88L184.5,128C184.5,134.408 185.237,140.363 187.279,145.164C188.851,148.858 191.536,151.5 196,151.5C200.464,151.5 203.149,148.858 204.721,145.164C206.763,140.363 207.5,134.408 207.5,128C207.5,84.388 171.612,48.5 128,48.5C84.388,48.5 48.5,84.388 48.5,128C48.5,171.612 84.388,207.5 128,207.5C144.415,207.5 162.148,202.713 174.866,194.259Z" style="fill:#CE5D97;"/>
                             </g>
                         </g>
+                        <g class="at-uses">
+                            <g transform="matrix(0.333333,0,0,0.333333,37.583333,37.083333)">
+                                <path d="M128,71.5C159.183,71.5 184.5,96.817 184.5,128C184.5,159.183 159.183,184.5 128,184.5C96.817,184.5 71.5,159.183 71.5,128C71.5,96.817 96.817,71.5 128,71.5ZM128,104.5C115.03,104.5 104.5,115.03 104.5,128C104.5,140.97 115.03,151.5 128,151.5C140.97,151.5 151.5,140.97 151.5,128C151.5,115.03 140.97,104.5 128,104.5Z" style="fill:#D0A215;"/>
+                            </g>
+                            <g transform="matrix(0.333333,0,0,0.333333,37.583333,37.083333)">
+                                <path d="M174.866,194.259C182.45,189.218 192.7,191.282 197.741,198.866C202.782,206.45 200.718,216.7 193.134,221.741C175.432,233.507 150.846,240.5 128,240.5C66.284,240.5 15.5,189.716 15.5,128C15.5,66.284 66.284,15.5 128,15.5C189.716,15.5 240.5,66.284 240.5,128C240.5,160.538 225.46,184.5 196,184.5C166.54,184.5 151.5,160.538 151.5,128L151.5,88C151.5,78.893 158.893,71.5 168,71.5C177.107,71.5 184.5,78.893 184.5,88L184.5,128C184.5,134.408 185.237,140.363 187.279,145.164C188.851,148.858 191.536,151.5 196,151.5C200.464,151.5 203.149,148.858 204.721,145.164C206.763,140.363 207.5,134.408 207.5,128C207.5,84.388 171.612,48.5 128,48.5C84.388,48.5 48.5,84.388 48.5,128C48.5,171.612 84.388,207.5 128,207.5C144.415,207.5 162.148,202.713 174.866,194.259Z" style="fill:#D0A215;"/>
+                            </g>
+                        </g>
                         <g class="flip-tr">
                             <rect class="tr-1" x="148" y="51.75" width="56" height="56" rx="10" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                             <circle class="tr-2" cx="176" cy="79.75" r="32" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                             <path class="tr-3" d="M176,47.75 L208,79.75 L176,111.75 L144,79.75 Z" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                             <path class="tr-4" d="M153.37,102.38 L167.72,48.84 L206.91,88.03 Z" style="fill:none;stroke:#FFFCF0;stroke-width:12px;stroke-linejoin:round;"/>
+                            <path class="tr-5" d="M205.4,96.8 L176.0,113.8 L146.6,96.8 L146.6,62.8 L176.0,45.8 L205.4,62.7 Z" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                         </g>
                         <g class="flip-bl">
                             <rect class="bl-1" x="52" y="148" width="56" height="56" rx="10" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                             <circle class="bl-2" cx="80" cy="176" r="32" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                             <path class="bl-3" d="M80,144 L112,176 L80,208 L48,176 Z" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                             <path class="bl-4" d="M102.63,153.37 L88.28,206.91 L49.09,167.72 Z" style="fill:none;stroke:#FFFCF0;stroke-width:12px;stroke-linejoin:round;"/>
+                            <path class="bl-5" d="M109.4,193.0 L80.0,210.0 L50.6,193.0 L50.6,159.0 L80.0,142.0 L109.4,159.0 Z" style="fill:none;stroke:#FFFCF0;stroke-width:12px;"/>
                         </g>
                         <g class="spin-br">
                             <g class="br-1">
@@ -775,6 +763,10 @@
                             <g class="br-4">
                                 <circle cx="176" cy="176" r="32" style="fill:none;stroke:#8B7EC8;stroke-width:12px;"/>
                                 <circle cx="176" cy="176" r="10.5" style="fill:#8B7EC8;"/>
+                            </g>
+                            <g class="br-5">
+                                <path d="M161,163 A24,24 0 1,0 191,163" style="fill:none;stroke:#8B7EC8;stroke-width:11px;"/>
+                                <path d="M176,152 L176,176" style="fill:none;stroke:#8B7EC8;stroke-width:11px;"/>
                             </g>
                         </g>
                 </svg>
