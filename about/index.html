@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://singi.dev/about/">
     <title>About | Singi Labs</title>
-    <meta name="description" content="Singi Labs is one person in The Netherlands building open foundations for your online life. Home of Barazo Forums, Sifa ID, and Kootana.">
+    <meta name="description" content="Singi Labs is one person in The Netherlands building open foundations for your online life. Home of Barazo Forums, Sifa ID, Kootana, and uses.at.">
     <meta property="og:title" content="About | Singi Labs">
     <meta property="og:description" content="Singi Labs is one person in The Netherlands building open foundations for your online life.">
     <meta property="og:type" content="website">
@@ -162,6 +162,15 @@
             text-decoration-thickness: 2.5px;
         }
 
+        .product-link--uses {
+            text-decoration-color: var(--accent-uses);
+        }
+
+        .product-link--uses:hover {
+            color: var(--accent-uses);
+            text-decoration-thickness: 2.5px;
+        }
+
         @media (min-width: 769px) {
             .container {
                 max-width: 720px;
@@ -244,7 +253,7 @@
             <ul>
                 <li><a href="https://interoperable.md/">interoperable.md</a> (signed December 2026, for Sifa ID). Your Sifa profile data lives as <code>id.sifa.*</code> records in your own account at your provider, so you can move them, and the data formats are published under MIT on <a href="https://github.com/singi-labs/sifa-lexicons">GitHub</a>.</li>
                 <li><a href="https://digitalfreedomofmovement.eu/">Digital Freedom of Movement</a>, a position paper to Brussels coordinated by the Modal Foundation (November 2026), signed as Singi Labs. The idea: people should be able to take their identity, content and connections to another app, so leaving is no harder than joining. Sifa and Barazo build on the Atmosphere, where your account and its records live with a provider you choose and can move to another one. Other apps can read those records only if they support the same data formats (Sifa's <code>id.sifa.*</code> are published, MIT).</li>
-                <li><a href="https://european.social/">European.Social</a>, a declaration for an open European social stack, signed as Singi Labs / Sifa ID and personally. Its principles: open source, open protocols, European infrastructure. On my side this matches only partly: Barazo is open source (AGPL backend, MIT frontend) but currently on hold, Sifa is source-available rather than open source, with the data formats and SDK under MIT. Everything I publish is on <a href="https://github.com/singi-labs">GitHub</a>.</li>
+                <li><a href="https://european.social/">European.Social</a>, a declaration for an open European social stack, signed as Singi Labs / Sifa ID and personally. Its principles: open source, open protocols, European infrastructure. On my side this matches only partly: Barazo is fully open source (AGPL backend, MIT frontend) but currently on hold, uses.at is fully open source (AGPL), and Sifa is mostly open source: its data formats and SDK are MIT and its docs are open, but the web app and API stay closed for now. My public code is on <a href="https://github.com/singi-labs">GitHub</a> and <a href="https://tangled.org/singi.dev">Tangled</a>.</li>
             </ul>
 
             <h2>The products</h2>
@@ -252,6 +261,7 @@
                 <li><a class="product-link product-link--barazo" href="https://barazo.forum">Barazo</a> is self-hosted community forums you actually control, with one account that works across servers so members aren't trapped on any one server.</li>
                 <li><a class="product-link product-link--sifa" href="https://sifa.id">Sifa</a> is a professional profile you own: one profile that travels with you across apps, endorsements you can verify, a resume that isn't held hostage by a single company.</li>
                 <li><a class="product-link product-link--kootana" href="https://kootana.social">Kootana</a> takes that portable network and makes it useful in person: it turns the events you already attend into real connections, tied to the identity and track record you carry with you.</li>
+                <li>On <a class="product-link product-link--uses" href="https://uses.at">uses.at</a>, people list the gear, software and services they rely on as one public page: the list lives in their own Atmosphere account, so it stays theirs, and it's fully open source.</li>
             </ul>
 
             <h2>Who I am</h2>
@@ -275,7 +285,7 @@
 
             <h2>Get in touch</h2>
             <p>The fastest way to stay in the loop is to follow me on Bluesky: <a href="https://bsky.app/profile/singi.dev">@singi.dev</a>.</p>
-            <p>All my code lives on <a href="https://github.com/singi-labs">GitHub</a>. The roadmap is <a href="https://github.com/orgs/singi-labs/projects/2">public</a>. If you want to contribute, sponsor, or just say hi, a Bluesky DM is the most reliable channel.</p>
+            <p>My public code lives on <a href="https://github.com/singi-labs">GitHub</a> and <a href="https://tangled.org/singi.dev">Tangled</a>. The roadmap is <a href="https://github.com/orgs/singi-labs/projects/2">public</a>. If you want to contribute, sponsor, or just say hi, a Bluesky DM is the most reliable channel.</p>
         </section>
 
     </main>
